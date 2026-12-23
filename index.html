@@ -1,33 +1,1001 @@
 <!doctype html>
-<html class="no-js" lang="">
-
+<html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e1f19">
+  <title>Frohe Weihnachten 2026 — Für Mama &amp; Papa</title>
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+  <!-- Optional: Google Fonts (fällt offline automatisch auf elegante System-Schriften zurück) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
-
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
+  <!-- =====================================================================
+       1. PASSWORT-GATE (Startbildschirm)
+       ===================================================================== -->
+  <section id="password-gate" class="gate" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-crest" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+          <path d="M24 4L27.4 18.6L42 22L27.4 25.4L24 40L20.6 25.4L6 22L20.6 18.6L24 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="22" r="3" fill="currentColor"/>
+        </svg>
+      </div>
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <script src="js/app.js"></script>
+      <p class="eyebrow">Weihnachten 2026</p>
+      <h1 id="gate-title" class="gate-title">Für Mama &amp; Papa</h1>
+      <p class="gate-subtitle">
+        Ein kleines Stück 2026, gesammelt für euch. Gebt euer geheimes Weihnachtswort ein, um euer Geschenk zu öffnen.
+      </p>
 
+      <form id="gate-form" class="gate-form" novalidate>
+        <label for="gate-password" class="sr-only">Geheimes Passwort</label>
+        <div class="gate-input-wrap">
+          <input
+            id="gate-password"
+            class="gate-input"
+            type="password"
+            name="password"
+            placeholder="Weihnachtswort eingeben…"
+            autocomplete="current-password"
+            enterkeyhint="go"
+            required
+          >
+          <button
+            type="button"
+            id="toggle-password"
+            class="gate-toggle"
+            aria-label="Passwort anzeigen"
+          >
+            <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <p id="gate-error" class="gate-error" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn-primary gate-submit">
+          Geschenk öffnen
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       HAUPTINHALT (wird erst nach erfolgreichem Login sichtbar)
+       ===================================================================== -->
+  <div id="site-content" class="site-content" hidden>
+    <header class="site-header">
+      <a href="#wrapped" class="brand">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span>Weihnachten ’26</span>
+      </a>
+      <nav class="site-nav" aria-label="Abschnitte">
+        <a href="#wrapped">Wrapped</a>
+        <a href="#galerie">Fotos</a>
+        <a href="#sprachnachrichten">Stimmen</a>
+        <a href="#gutschein">Gutschein</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ===================================================================
+           2. FAMILIEN-WRAPPED 2026 (Fullscreen Snap-Scrolling Slides)
+           =================================================================== -->
+      <section id="wrapped" class="wrapped-section" aria-labelledby="wrapped-heading">
+        <h2 id="wrapped-heading" class="sr-only">Familien-Wrapped 2026</h2>
+
+        <div class="wrapped-chrome">
+          <!-- Fortschrittsbalken oben (Spotify-/Story-Style) -->
+          <nav id="wrapped-progress" class="wrapped-progress" aria-label="Slides wechseln">
+            <button type="button" class="progress-segment" data-slide-index="0" aria-label="Slide 1 von 6: Intro" aria-current="true"><span></span></button>
+            <button type="button" class="progress-segment" data-slide-index="1" aria-label="Slide 2 von 6: Meistbesuchter Ort"><span></span></button>
+            <button type="button" class="progress-segment" data-slide-index="2" aria-label="Slide 3 von 6: Top-Essen"><span></span></button>
+            <button type="button" class="progress-segment" data-slide-index="3" aria-label="Slide 4 von 6: Spruch des Jahres"><span></span></button>
+            <button type="button" class="progress-segment" data-slide-index="4" aria-label="Slide 5 von 6: Lieblingsmoment"><span></span></button>
+            <button type="button" class="progress-segment" data-slide-index="5" aria-label="Slide 6 von 6: Danke"><span></span></button>
+          </nav>
+
+          <div class="wrapped-meta">
+            <span class="wrapped-badge">Familien-Wrapped 2026</span>
+            <span id="wrapped-counter" class="wrapped-counter" aria-live="polite">1 / 6</span>
+          </div>
+        </div>
+
+        <div
+          id="wrapped-track"
+          class="wrapped-track"
+          tabindex="0"
+          role="region"
+          aria-label="Familien-Wrapped 2026 Rückblick"
+        >
+          <!-- Slide 1: Intro -->
+          <article id="slide-1" class="wrapped-slide slide-pine" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Euer Jahresrückblick</p>
+              <h3 class="slide-headline">Ein Jahr voller großer &amp; kleiner Wunder.</h3>
+              <p class="slide-body">
+                Bevor ihr das letzte Geschenk freirubbelt, schauen wir noch einmal gemeinsam auf das zurück, was 2026 für uns besonders gemacht hat.
+              </p>
+              <div class="slide-hint">
+                <span>Nach rechts wischen oder tippen</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: Meistbesuchter Ort -->
+          <article id="slide-2" class="wrapped-slide slide-amber" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Meistbesuchter Ort</p>
+              <p class="slide-stat" aria-hidden="true">01</p>
+              <h3 class="slide-headline">Mamas Küchentisch</h3>
+              <p class="slide-body">
+                Egal ob morgens beim ersten Kaffee oder spätabends bei langen Gesprächen – hier sind wir alle am liebsten gelandet.
+              </p>
+              <p class="slide-pill">365 Tage Herzstück · 100 % Gemütlichkeit</p>
+            </div>
+          </article>
+
+          <!-- Slide 3: Top-Essen -->
+          <article id="slide-3" class="wrapped-slide slide-cedar" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Top-Essen des Jahres</p>
+              <p class="slide-stat" aria-hidden="true">02</p>
+              <h3 class="slide-headline">Sonntagsbraten &amp; Apfelkuchen</h3>
+              <p class="slide-body">
+                Keine Chance für irgendein Restaurant: Gegen diesen Duft aus der Küche kommt einfach niemand an.
+              </p>
+              <p class="slide-pill">Platz 1 in den Familien-Charts</p>
+            </div>
+          </article>
+
+          <!-- Slide 4: Witz / Spruch des Jahres -->
+          <article id="slide-4" class="wrapped-slide slide-slate" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Spruch des Jahres</p>
+              <blockquote class="slide-quote">
+                „Diesmal fahren wir aber wirklich pünktlich los!“
+              </blockquote>
+              <p class="slide-body">
+                Mit fester Überzeugung ausgesprochen, herzlich belacht – und am Ende waren wir trotzdem immer genau richtig da.
+              </p>
+              <p class="slide-pill">14× gesagt · 1× geschafft</p>
+            </div>
+          </article>
+
+          <!-- Slide 5: Gemeinsamer Moment -->
+          <article id="slide-5" class="wrapped-slide slide-forest" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Gemeinsamer Lieblingsmoment</p>
+              <p class="slide-stat" aria-hidden="true">04</p>
+              <h3 class="slide-headline">Der lange Sommerabend auf der Terrasse</h3>
+              <p class="slide-body">
+                Warme Luft, leise Musik, kein Blick auf die Uhr – einfach zusammensitzen, lachen und dankbar sein.
+              </p>
+              <p class="slide-pill">Unbezahlbar · Für immer gespeichert</p>
+            </div>
+          </article>
+
+          <!-- Slide 6: Finale -->
+          <article id="slide-6" class="wrapped-slide slide-gold" tabindex="-1">
+            <div class="slide-inner">
+              <p class="slide-kicker">Und das Beste an 2026</p>
+              <h3 class="slide-headline">Danke für alles, Mama &amp; Papa.</h3>
+              <p class="slide-body">
+                Für eure Wärme, euren Rückhalt und all die kleinen Dinge, die man oft viel zu selten ausspricht. Frohe Weihnachten!
+              </p>
+              <a href="#galerie" class="btn-primary slide-cta">
+                Weiter zu unseren Fotos ↓
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="wrapped-controls">
+          <button type="button" id="wrapped-prev" class="icon-btn" aria-label="Vorherige Slide" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" id="wrapped-next" class="icon-btn" aria-label="Nächste Slide">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. FOTO-GALERIE / POLAROID-TIMELINE (26 Erinnerungen)
+           =================================================================== -->
+      <section id="galerie" class="content-section content-section--wide" aria-labelledby="galerie-heading">
+        <div class="section-head">
+          <p class="eyebrow">Polaroid-Timeline</p>
+          <h2 id="galerie-heading" class="section-title">26 Lieblingsmomente</h2>
+          <p class="section-intro">
+            Tippt auf ein Foto für die Großansicht mit Bildunterschrift – oder lasst euch von einer zufälligen Erinnerung überraschen.
+          </p>
+          <div class="gallery-toolbar">
+            <button type="button" id="random-memory-btn" class="btn-secondary gallery-random-btn">
+              <span aria-hidden="true">✦</span>
+              <span>Zufalls-Erinnerung</span>
+            </button>
+          </div>
+        </div>
+
+        <ol id="polaroid-grid" class="polaroid-grid">
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="0"
+              data-src="assets/foto (1).jpg"
+              data-date="Moment 01 · 2026"
+              data-title="Erinnerung #1"
+              data-caption="Kurze Geschichte zu Foto 1 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (1).jpg">
+                <img src="assets/foto (1).jpg" alt="Erinnerung 1 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 01</span>
+                <span class="polaroid-caption">Erinnerung #1</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="1"
+              data-src="assets/foto (2).jpg"
+              data-date="Moment 02 · 2026"
+              data-title="Erinnerung #2"
+              data-caption="Kurze Geschichte zu Foto 2 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (2).jpg">
+                <img src="assets/foto (2).jpg" alt="Erinnerung 2 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 02</span>
+                <span class="polaroid-caption">Erinnerung #2</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="2"
+              data-src="assets/foto (3).jpg"
+              data-date="Moment 03 · 2026"
+              data-title="Erinnerung #3"
+              data-caption="Kurze Geschichte zu Foto 3 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (3).jpg">
+                <img src="assets/foto (3).jpg" alt="Erinnerung 3 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 03</span>
+                <span class="polaroid-caption">Erinnerung #3</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="3"
+              data-src="assets/foto (4).jpg"
+              data-date="Moment 04 · 2026"
+              data-title="Erinnerung #4"
+              data-caption="Kurze Geschichte zu Foto 4 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (4).jpg">
+                <img src="assets/foto (4).jpg" alt="Erinnerung 4 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 04</span>
+                <span class="polaroid-caption">Erinnerung #4</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="4"
+              data-src="assets/foto (5).jpg"
+              data-date="Moment 05 · 2026"
+              data-title="Erinnerung #5"
+              data-caption="Kurze Geschichte zu Foto 5 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (5).jpg">
+                <img src="assets/foto (5).jpg" alt="Erinnerung 5 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 05</span>
+                <span class="polaroid-caption">Erinnerung #5</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="5"
+              data-src="assets/foto (6).jpg"
+              data-date="Moment 06 · 2026"
+              data-title="Erinnerung #6"
+              data-caption="Kurze Geschichte zu Foto 6 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (6).jpg">
+                <img src="assets/foto (6).jpg" alt="Erinnerung 6 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 06</span>
+                <span class="polaroid-caption">Erinnerung #6</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="6"
+              data-src="assets/foto (7).jpg"
+              data-date="Moment 07 · 2026"
+              data-title="Erinnerung #7"
+              data-caption="Kurze Geschichte zu Foto 7 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (7).jpg">
+                <img src="assets/foto (7).jpg" alt="Erinnerung 7 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 07</span>
+                <span class="polaroid-caption">Erinnerung #7</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item">
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="7"
+              data-src="assets/foto (8).jpg"
+              data-date="Moment 08 · 2026"
+              data-title="Erinnerung #8"
+              data-caption="Kurze Geschichte zu Foto 8 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (8).jpg">
+                <img src="assets/foto (8).jpg" alt="Erinnerung 8 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 08</span>
+                <span class="polaroid-caption">Erinnerung #8</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="8"
+              data-src="assets/foto (9).jpg"
+              data-date="Moment 09 · 2026"
+              data-title="Erinnerung #9"
+              data-caption="Kurze Geschichte zu Foto 9 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (9).jpg">
+                <img src="assets/foto (9).jpg" alt="Erinnerung 9 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 09</span>
+                <span class="polaroid-caption">Erinnerung #9</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="9"
+              data-src="assets/foto (10).jpg"
+              data-date="Moment 10 · 2026"
+              data-title="Erinnerung #10"
+              data-caption="Kurze Geschichte zu Foto 10 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (10).jpg">
+                <img src="assets/foto (10).jpg" alt="Erinnerung 10 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 10</span>
+                <span class="polaroid-caption">Erinnerung #10</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="10"
+              data-src="assets/foto (11).jpg"
+              data-date="Moment 11 · 2026"
+              data-title="Erinnerung #11"
+              data-caption="Kurze Geschichte zu Foto 11 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (11).jpg">
+                <img src="assets/foto (11).jpg" alt="Erinnerung 11 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 11</span>
+                <span class="polaroid-caption">Erinnerung #11</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="11"
+              data-src="assets/foto (12).jpg"
+              data-date="Moment 12 · 2026"
+              data-title="Erinnerung #12"
+              data-caption="Kurze Geschichte zu Foto 12 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (12).jpg">
+                <img src="assets/foto (12).jpg" alt="Erinnerung 12 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 12</span>
+                <span class="polaroid-caption">Erinnerung #12</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="12"
+              data-src="assets/foto (13).jpg"
+              data-date="Moment 13 · 2026"
+              data-title="Erinnerung #13"
+              data-caption="Kurze Geschichte zu Foto 13 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (13).jpg">
+                <img src="assets/foto (13).jpg" alt="Erinnerung 13 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 13</span>
+                <span class="polaroid-caption">Erinnerung #13</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="13"
+              data-src="assets/foto (14).jpg"
+              data-date="Moment 14 · 2026"
+              data-title="Erinnerung #14"
+              data-caption="Kurze Geschichte zu Foto 14 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (14).jpg">
+                <img src="assets/foto (14).jpg" alt="Erinnerung 14 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 14</span>
+                <span class="polaroid-caption">Erinnerung #14</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="14"
+              data-src="assets/foto (15).jpg"
+              data-date="Moment 15 · 2026"
+              data-title="Erinnerung #15"
+              data-caption="Kurze Geschichte zu Foto 15 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (15).jpg">
+                <img src="assets/foto (15).jpg" alt="Erinnerung 15 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 15</span>
+                <span class="polaroid-caption">Erinnerung #15</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="15"
+              data-src="assets/foto (16).jpg"
+              data-date="Moment 16 · 2026"
+              data-title="Erinnerung #16"
+              data-caption="Kurze Geschichte zu Foto 16 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (16).jpg">
+                <img src="assets/foto (16).jpg" alt="Erinnerung 16 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 16</span>
+                <span class="polaroid-caption">Erinnerung #16</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="16"
+              data-src="assets/foto (17).jpg"
+              data-date="Moment 17 · 2026"
+              data-title="Erinnerung #17"
+              data-caption="Kurze Geschichte zu Foto 17 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (17).jpg">
+                <img src="assets/foto (17).jpg" alt="Erinnerung 17 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 17</span>
+                <span class="polaroid-caption">Erinnerung #17</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="17"
+              data-src="assets/foto (18).jpg"
+              data-date="Moment 18 · 2026"
+              data-title="Erinnerung #18"
+              data-caption="Kurze Geschichte zu Foto 18 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (18).jpg">
+                <img src="assets/foto (18).jpg" alt="Erinnerung 18 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 18</span>
+                <span class="polaroid-caption">Erinnerung #18</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="18"
+              data-src="assets/foto (19).jpg"
+              data-date="Moment 19 · 2026"
+              data-title="Erinnerung #19"
+              data-caption="Kurze Geschichte zu Foto 19 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (19).jpg">
+                <img src="assets/foto (19).jpg" alt="Erinnerung 19 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 19</span>
+                <span class="polaroid-caption">Erinnerung #19</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="19"
+              data-src="assets/foto (20).jpg"
+              data-date="Moment 20 · 2026"
+              data-title="Erinnerung #20"
+              data-caption="Kurze Geschichte zu Foto 20 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (20).jpg">
+                <img src="assets/foto (20).jpg" alt="Erinnerung 20 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 20</span>
+                <span class="polaroid-caption">Erinnerung #20</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="20"
+              data-src="assets/foto (21).jpg"
+              data-date="Moment 21 · 2026"
+              data-title="Erinnerung #21"
+              data-caption="Kurze Geschichte zu Foto 21 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (21).jpg">
+                <img src="assets/foto (21).jpg" alt="Erinnerung 21 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 21</span>
+                <span class="polaroid-caption">Erinnerung #21</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="21"
+              data-src="assets/foto (22).jpg"
+              data-date="Moment 22 · 2026"
+              data-title="Erinnerung #22"
+              data-caption="Kurze Geschichte zu Foto 22 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (22).jpg">
+                <img src="assets/foto (22).jpg" alt="Erinnerung 22 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 22</span>
+                <span class="polaroid-caption">Erinnerung #22</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="22"
+              data-src="assets/foto (23).jpg"
+              data-date="Moment 23 · 2026"
+              data-title="Erinnerung #23"
+              data-caption="Kurze Geschichte zu Foto 23 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (23).jpg">
+                <img src="assets/foto (23).jpg" alt="Erinnerung 23 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 23</span>
+                <span class="polaroid-caption">Erinnerung #23</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="23"
+              data-src="assets/foto (24).jpg"
+              data-date="Moment 24 · 2026"
+              data-title="Erinnerung #24"
+              data-caption="Kurze Geschichte zu Foto 24 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (24).jpg">
+                <img src="assets/foto (24).jpg" alt="Erinnerung 24 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 24</span>
+                <span class="polaroid-caption">Erinnerung #24</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="24"
+              data-src="assets/foto (25).jpg"
+              data-date="Moment 25 · 2026"
+              data-title="Erinnerung #25"
+              data-caption="Kurze Geschichte zu Foto 25 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (25).jpg">
+                <img src="assets/foto (25).jpg" alt="Erinnerung 25 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 25</span>
+                <span class="polaroid-caption">Erinnerung #25</span>
+              </span>
+            </button>
+          </li>
+
+          <li class="polaroid-item is-extra" hidden>
+            <button
+              type="button"
+              class="polaroid-card"
+              data-lightbox-trigger
+              data-index="25"
+              data-src="assets/foto (26).jpg"
+              data-date="Moment 26 · 2026"
+              data-title="Erinnerung #26"
+              data-caption="Kurze Geschichte zu Foto 26 hier eintragen."
+            >
+              <span class="polaroid-frame" data-filename="assets/foto (26).jpg">
+                <img src="assets/foto (26).jpg" alt="Erinnerung 26 aus 2026" loading="lazy" decoding="async">
+              </span>
+              <span class="polaroid-meta">
+                <span class="polaroid-date">Moment 26</span>
+                <span class="polaroid-caption">Erinnerung #26</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="gallery-footer">
+          <button
+            type="button"
+            id="gallery-toggle-btn"
+            class="btn-primary gallery-toggle-btn"
+            aria-expanded="false"
+            aria-controls="polaroid-grid"
+          >
+            Alle 26 Erinnerungen anzeigen
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. SPRACHNACHRICHTEN-SEKTION (2 Audios)
+           =================================================================== -->
+      <section id="sprachnachrichten" class="content-section" aria-labelledby="voice-heading">
+        <div class="section-head">
+          <p class="eyebrow">Für die Ohren</p>
+          <h2 id="voice-heading" class="section-title">Kleine Sprachnachrichten</h2>
+          <p class="section-intro">
+            Macht den Ton an und lehnt euch kurz zurück – wir haben euch ein paar Worte eingesprochen.
+          </p>
+        </div>
+
+        <div class="voice-list">
+          <!-- Sprachnachricht 1 -->
+          <article class="voice-card" data-voice-card>
+            <audio preload="none" playsinline src="assets/audio1.m4a"></audio>
+
+            <div class="voice-top">
+              <div class="voice-avatar" aria-hidden="true">M</div>
+              <div class="voice-sender-info">
+                <h3 class="voice-sender">Weihnachtsgruß von [Name 1]</h3>
+                <p class="voice-subtitle">Persönliche Botschaft · 24. Dezember</p>
+              </div>
+              <div class="voice-eq" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="voice-controls">
+              <button type="button" class="voice-play-btn" aria-label="Sprachnachricht von Name 1 abspielen">
+                <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"/>
+                  <rect x="14" y="5" width="4" height="14" rx="1"/>
+                </svg>
+              </button>
+
+              <div class="voice-progress-wrap">
+                <input
+                  type="range"
+                  class="voice-seek"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="Wiedergabeposition Sprachnachricht 1"
+                >
+                <div class="voice-times">
+                  <span class="voice-current">0:00</span>
+                  <span class="voice-duration">--:--</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="voice-status" role="status" aria-live="polite"></p>
+          </article>
+
+          <!-- Sprachnachricht 2 -->
+          <article class="voice-card" data-voice-card>
+            <audio preload="none" playsinline src="assets/audio2.m4a"></audio>
+
+            <div class="voice-top">
+              <div class="voice-avatar" aria-hidden="true">L</div>
+              <div class="voice-sender-info">
+                <h3 class="voice-sender">Erinnerung von [Name 2]</h3>
+                <p class="voice-subtitle">Ein kleines Dankeschön · 24. Dezember</p>
+              </div>
+              <div class="voice-eq" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="voice-controls">
+              <button type="button" class="voice-play-btn" aria-label="Sprachnachricht von Name 2 abspielen">
+                <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"/>
+                  <rect x="14" y="5" width="4" height="14" rx="1"/>
+                </svg>
+              </button>
+
+              <div class="voice-progress-wrap">
+                <input
+                  type="range"
+                  class="voice-seek"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="Wiedergabeposition Sprachnachricht 2"
+                >
+                <div class="voice-times">
+                  <span class="voice-current">0:00</span>
+                  <span class="voice-duration">--:--</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="voice-status" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. DIGITALES RUBBELLOS / WEIHNACHTS-GUTSCHEIN
+           =================================================================== -->
+      <section id="gutschein" class="content-section" aria-labelledby="voucher-heading">
+        <div class="section-head">
+          <p class="eyebrow">Eure Überraschung</p>
+          <h2 id="voucher-heading" class="section-title">Weihnachts-Rubbellos</h2>
+          <p class="section-intro">
+            Rubbelt die goldene Schicht mit dem Finger oder der Maus frei, um euren Gutschein zu entdecken.
+          </p>
+        </div>
+
+        <div class="scratch-wrapper">
+          <div id="scratch-stage" class="scratch-stage">
+            <!-- Gutschein-Inhalt unter der Rubbelschicht -->
+            <div class="voucher-card" id="voucher-card">
+              <span class="voucher-tag">Weihnachts-Gutschein 2026</span>
+              <h3 class="voucher-title">Ein gemeinsames Wunsch-Wochenende</h3>
+              <p class="voucher-desc">
+                Inklusive Abendessen im Lieblingsrestaurant &amp; komplett entspanntem Programm – ihr wählt das Ziel und den Termin!
+              </p>
+              <div class="voucher-footer">
+                <span>Für Mama &amp; Papa</span>
+                <span aria-hidden="true">✦</span>
+                <span>Einlösbar jederzeit in 2027</span>
+              </div>
+            </div>
+
+            <!-- Canvas-Rubbelfläche -->
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              aria-label="Rubbelfläche für den Weihnachts-Gutschein"
+            ></canvas>
+          </div>
+
+          <div class="scratch-actions">
+            <p id="scratch-status" class="scratch-status" role="status" aria-live="polite">
+              Noch verdeckt – einfach mit dem Finger freirubbeln.
+            </p>
+            <div class="scratch-buttons">
+              <button type="button" id="scratch-reveal-btn" class="btn-secondary">
+                Direkt aufdecken
+              </button>
+              <button type="button" id="scratch-reset-btn" class="btn-ghost" hidden>
+                Nochmal rubbeln
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Mit viel Liebe gemacht · Frohe Weihnachten 2026</p>
+      <button
+        type="button"
+        id="lock-site-btn"
+        class="btn-link"
+        aria-label="Seite sperren und Passwort-Abfrage zurücksetzen"
+      >
+        Sperren
+      </button>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL (Natives <dialog> mit Light-Dismiss)
+       ===================================================================== -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-surface">
+      <form method="dialog" class="lightbox-close-form">
+        <button type="submit" class="icon-btn lightbox-close" aria-label="Foto-Ansicht schließen" autofocus>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+
+      <div id="lightbox-media" class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+
+      <div class="lightbox-body">
+        <p id="lightbox-date" class="eyebrow"></p>
+        <h1 id="lightbox-title" class="lightbox-title"></h1>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" class="btn-secondary">← Zurück</button>
+          <span id="lightbox-count" class="lightbox-count">1 / 26</span>
+          <button type="button" id="lightbox-next" class="btn-secondary">Weiter →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
-
 </html>
